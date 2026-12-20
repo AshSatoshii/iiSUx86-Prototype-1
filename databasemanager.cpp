@@ -18,3 +18,12 @@ void DatabaseManager::setup_db()
 
 // Read the folders from iiSU Launcher Folder, then update the current .db file
 }
+
+void DatabaseManager::sync_with_folder() // This assume setup_db() has already run.
+{
+    QSqlQuery games;
+    games.prepare("");
+    // Update the db file on what boxarts/folders are actually present from the folder
+    // From the db, we will populate our vectors with the data for the images that we're getting from the folder.
+    return;
+}
