@@ -22,6 +22,9 @@ qt_add_qml_module(appiiSUx86_Prototype_1
     URI iiSUx86_Prototype_1
     QML_FILES
     Main.qml
+    SOURCES databasemanager.h databasemanager.cpp
+    appdirectories.cpp
+    appdirectories.h
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

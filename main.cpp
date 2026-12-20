@@ -1,5 +1,8 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include <databasemanager.h>
 
 int main(int argc, char *argv[])
 {
@@ -15,4 +18,6 @@ int main(int argc, char *argv[])
     engine.loadFromModule("iiSUx86_Prototype_1", "Main");
 
     return QGuiApplication::exec();
+
+    DatabaseManager::setup_db();
 }
