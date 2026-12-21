@@ -21,8 +21,22 @@ void DatabaseManager::setup_db()
 
 void DatabaseManager::sync_with_folder() // This assume setup_db() has already run.
 {
-    QSqlQuery games;
-    games.prepare("");
+    // Create the Missing from db and fs containers
+
+    QSet<QString> missingFromFs;
+    QList<QString> missingFromDb;
+
+    // Retrieve all of them currently in Db
+    QSqlQuery fromDb;
+    fromDb.prepare("SELECT folder FROM games");
+    fromDb.exec();
+
+    while(fromDb.next())
+    {
+
+    }
+
+
     // Update the db file on what boxarts/folders are actually present from the folder
     // From the db, we will populate our vectors with the data for the images that we're getting from the folder.
     return;
