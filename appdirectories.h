@@ -4,6 +4,7 @@
 #include <QString>
 
 QString getRootFolder();
-QString getGamesFolder();
+QString getConsolesFolder();
+QString getDbLoc();
 
 #endif // APPDIRECTORIES_H

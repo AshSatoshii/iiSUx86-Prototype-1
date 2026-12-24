@@ -24,8 +24,7 @@ void DatabaseManager::sync_with_folder() // This assume setup_db() has already r
 {
     // Initalize the Database Connection (to the db file)
     QSqlDatabase database = QSqlDatabase::addDatabase("QSQLITE");
-    database.setDatabaseName(getRootFolder()); // Don't forget to add the actual filepath.
-
+    database.setDatabaseName(getDbLoc());
     database.open();
 
     // Create the Missing from db and fs containers
@@ -46,23 +45,36 @@ void DatabaseManager::sync_with_folder() // This assume setup_db() has already r
 
     QSet<QString> currentDB = missingFromFs;
 
-    QDirIterator consoleFolderIterator(QDir(getGamesFolder()), QDirIterator::NoIteratorFlags);
+    QDirIterator consolesFolderIterator(getConsolesFolder(), QDirIterator::NoIteratorFlags);
     // if it's in the file system, then put it in missingFromDb
 
 //TODO A WHILE LOOP THAT CHECKS ALL GAMES AND NOT CONSOLES.
-    while (consoleFolderIterator.hasNext())
+//NOTE: If the file paths don't exist, you're kinda-
+    while (consolesFolderIterator.hasNext())
     {
-        QString fsPath = QDir::cleanPath(consoleFolderIterator.next());
+        QString consolePath = consolesFolderIterator.next();
+        QDirIterator gameFolderIterator(consolePath, QDir::Dirs | QDir::NoDotAndDotDot, QDirIterator::NoIteratorFlags);
 
-        // Try to remove from the DB set in one lookup
-        // if remove() returns false, it wasn't in the DB
-        if (!missingFromFs.remove(fsPath))
+        while (gameFolderIterator.hasNext())
         {
-            missingFromDb.append(fsPath);
+            QString fsPath = QDir::cleanPath(gameFolderIterator.next());
+
+            if (!missingFromFs.remove(fsPath))
+            {
+                missingFromDb.append(fsPath);
+            }
         }
     }
+
+
+
 
     // Update the db file on what boxarts/folders are actually present from the folder
     // From the db, we will populate our vectors with the data for the images that we're getting from the folder.
     return;
+}
+
+void DatabaseManager::update_db()
+{
+
 }

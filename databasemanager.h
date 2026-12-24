@@ -7,6 +7,7 @@ public:
     DatabaseManager();
     static void setup_connection();
     static void sync_with_folder();
+    static void update_db();
 
 private:
 
