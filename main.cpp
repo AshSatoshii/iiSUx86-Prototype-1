@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
     engine.loadFromModule("iiSUx86_Prototype_1", "Main");
 
-    DatabaseManager::setup_db();
+    DatabaseManager::sync_with_folder();
 
     return QGuiApplication::exec();
 }

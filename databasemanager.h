@@ -5,7 +5,7 @@ class DatabaseManager
 {
 public:
     DatabaseManager();
-    static void setup_db();
+    static void setup_connection();
     static void sync_with_folder();
 
 private:
